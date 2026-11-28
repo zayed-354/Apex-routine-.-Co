@@ -3,6 +3,7 @@ on:
   push:
     branches: [feat/apex-os-foundation]
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
     branches: [main]
 jobs:
   build:
