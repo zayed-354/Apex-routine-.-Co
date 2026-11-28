@@ -1,4 +1,5 @@
 import { useMemo, useState } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import {
   Activity, ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2,
   ChevronRight, Clock3, Command, FileText, Flag, FolderKanban,
@@ -74,7 +75,7 @@ function App() {
   );
 }
 
-function PageHeading({title, subtitle, action}: {title: string; subtitle: string; action?: React.ReactNode}) {
+function PageHeading({title, subtitle, action}: {title: string; subtitle: string; action?: ReactNode}) {
   return <div className="page-heading"><div><div className="eyebrow">APEX WORKSPACE</div><h1>{title}</h1><p>{subtitle}</p></div>{action}</div>;
 }
 function TaskRow({task, onToggle}: {task: Task; onToggle: () => void}) {
@@ -84,7 +85,7 @@ function Home({today, tasks, completed, progress, habits, habitRate, onToggle, o
   return <section><div className="welcome-row"><div><div className="eyebrow">{today.toUpperCase()}</div><h1>Good day. <span>Make it count.</span></h1><p>Your workspace, focused on what matters next.</p></div><button className="primary-btn" onClick={onAdd}><Plus size={16}/> Quick task</button></div>
     <div className="stat-grid"><Stat label="Tasks completed" value={`${completed}/${tasks.length}`} change={`${progress}% complete`} icon={<CheckCircle2 size={18}/>} /><Stat label="Habit consistency" value={`${habitRate}%`} change="Last 7 days" icon={<Activity size={18}/>} /><Stat label="Active projects" value="—" change="Project module planned" icon={<FolderKanban size={18}/>} /><Stat label="Focus time" value="—" change="Time tracking planned" icon={<Clock3 size={18}/>} /></div>
     <div className="dashboard-grid"><div className="panel"><div className="panel-heading"><div><h2>Today's tasks</h2><p>{completed} of {tasks.length} completed</p></div><button className="text-btn" onClick={() => onNavigate("Tasks")}>View all <ArrowUpRight size={14}/></button></div><div className="progress-track"><div style={{width: progress + "%"}}/></div>{tasks.slice(0,5).map(task => <TaskRow key={task.id} task={task} onToggle={() => onToggle(task.id)}/>)}</div>
-    <div className="panel"><div className="panel-heading"><div><h2>Habit overview</h2><p>Your last 7 days</p></div><button className="text-btn" onClick={() => onNavigate("Habits")}>Open habits <ArrowUpRight size={14}/></button></div><div className="habit-summary"><div className="habit-ring" style={{"--progress": habitRate} as React.CSSProperties}><span>{habitRate}%</span></div><div><b>Consistency</b><p>Keep showing up. Small wins compound.</p></div></div>{habits.slice(0,3).map(h => <div className="mini-habit" key={h.id}><span>{h.name}</span><span>{h.days.filter(Boolean).length}/7</span></div>)}</div></div>
+    <div className="panel"><div className="panel-heading"><div><h2>Habit overview</h2><p>Your last 7 days</p></div><button className="text-btn" onClick={() => onNavigate("Habits")}>Open habits <ArrowUpRight size={14}/></button></div><div className="habit-summary"><div className="habit-ring" style={{"--progress": habitRate} as CSSProperties}><span>{habitRate}%</span></div><div><b>Consistency</b><p>Keep showing up. Small wins compound.</p></div></div>{habits.slice(0,3).map(h => <div className="mini-habit" key={h.id}><span>{h.name}</span><span>{h.days.filter(Boolean).length}/7</span></div>)}</div></div>
     <div className="bottom-note"><Sparkles size={16}/><span>APEX OS is your personal command center. More modules are being built in phases.</span><button onClick={() => onNavigate("Projects")}>Explore roadmap <ArrowUpRight size={14}/></button></div>
   </section>;
 }
