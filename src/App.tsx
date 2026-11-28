@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import {
-  Activity, ArrowDown, ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2,
-  ChevronLeft, ChevronRight, Circle, Clock3, Command, FileText, Flag, FolderKanban,
+  Activity, ArrowUpRight, Bell, CalendarDays, Check, CheckCircle2,
+  ChevronRight, Clock3, Command, FileText, Flag, FolderKanban,
   LayoutDashboard, ListTodo, Menu, Plus, Search, Settings2, Sparkles, Target,
   Users, X, Zap
 } from "lucide-react";
